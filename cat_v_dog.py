@@ -8,14 +8,13 @@ import tensorflow as tf
 
 print("file started")
 EPOCHS = 10
-IMG_WIDTH = 100
-IMG_HEIGHT = 100
+IMG_WIDTH = 64
+IMG_HEIGHT = 64
 NUM_CATEGORIES = 2
 TEST_SIZE = 0.4
 
 def main():
 
-    print("Starting cat vs dog classification...")
     if len(sys.argv) != 2:
         sys.exit("Usage: python cat_v_dog.py data_directory")
     
@@ -36,18 +35,8 @@ def main():
 
 
 def load_data(data_dir):
-    """
-    Load image data from directory `data_dir`.
 
-    Assume `data_dir` has two directories, named 'cats' and 'dogs'. Inside
-    each of these directories will be some number of image files.
-
-    Return tuple `(images, labels)`. `images` should be a list of all
-    of the images in the data directory, where each image is formatted as a
-    numpy ndarray with dimensions IMG_WIDTH x IMG_HEIGHT x 3. `labels` should
-    be a list of integer labels, representing the categories for each of the
-    corresponding `images`.
-    """
+  
 
     images = []
     labels = []
@@ -64,20 +53,16 @@ def load_data(data_dir):
             if image is None:
                 print("Image is None, skipping...")
                 continue
-            
+
             image = cv2.resize(image, (IMG_WIDTH, IMG_HEIGHT))
-            image = image / 255.0
+            image = image.astype("float32") / 255.0
             images.append(image)
             labels.append(categories)
 
     return images, labels
 
 def get_model():
-    """
-    Returns a compiled convolutional neural network model. Assume that the
-    `input_shape` of the first layer is `(IMG_WIDTH, IMG_HEIGHT, 3)`.
-    The output layer should have `NUM_CATEGORIES` units, one for each category.
-    """
+
     
     model = tf.keras.models.Sequential([
         tf.keras.layers.Conv2D(
